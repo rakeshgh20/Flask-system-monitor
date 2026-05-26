@@ -1,0 +1,62 @@
+#create html file for flask app code in the app.py file
+<!DOCTYPE html>
+<html lang="en">    
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> SYSTEM Monitoring Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1> SYSTEM Monitoring Dashboard</h1>
+
+        <div class="card">
+            <h2>System Information</h2>
+            <p><strong>Hostname:</strong> {{ data.hostname }}</p>
+            <p><strong>OS version</strong> {{ data.os_version }}</p>
+            <p><strong>Operating System:</strong> {{ data.os }}</p>
+            <p><strong>system Boot time</strong> {{ data.boot_time }}</p>
+        </div>
+        
+        <div class="card">
+            <h2>CPU Usage</h2>
+            <p>{{ data.cpu_usage }}%</p>
+        </div>
+        <div class="card">
+            <h2>Memory Usage</h2>
+            <p> Total memory : {{ data.memory_total }} GB</p>
+            <p> Used memory : {{data.memory_used}} GB </p>
+            <p>Usuage : {{ data.memory_percent }}%</p>
+        </div>
+        <div class="card">
+            <h2>Disk Usage</h2>
+            <p> Total disk space : {{ data.disk_total }} GB</p>
+            <p> Used disk space : {{data.disk_used}} GB </p>
+            <p>Usuage : {{ data.disk_percent }}%</p>
+        </div>
+        <div class="card">
+            <h2> Network Statistics</h2>
+            <p>Bytes sent : {{ data.bytes_sent }} MB</p>
+            <p>Bytes received : {{data.bytes_recv}} MB </p>
+        </div>
+        <div class="card">
+            <h2>Running Processes</h2>
+            <table>
+                <tr>
+                    <th>PID</th>
+                    <th>Name</th>
+                    <th>User</th>
+                </tr>
+                {% for process in data.processes %}
+                <tr>
+                    <td>{{ process.pid }}</td>
+                    <td>{{ process.name }}</td>
+                    <td>{{ process.username }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+    </div>
+</body>
+</html>
